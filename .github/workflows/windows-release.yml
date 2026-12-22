@@ -67,8 +67,25 @@ jobs:
           Set-Content -Path $checkFile -Value $match.Groups[1].Value -Encoding utf8
           & node/node.exe --check $checkFile
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & node/node.exe --check public/__cris/homebrew-inline.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & node/node.exe --check public/assets/CharacterCreation-e142btQN.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & node/node.exe --check public/assets/characterCreationUtils-oS1RCUcs.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & node/node.exe --check public/assets/ClassCard-vB9SFlsm.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & node/node.exe --check public/assets/CharacterSheet-kkbWcUaA.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & node/node.exe --check public/assets/ToastAttack-EJus8BXe.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & node/node.exe --check public/assets/PowerCard-fDs7I7YT.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & node/node.exe --check server/api.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
           $env:DATA_DIR = Join-Path $env:RUNNER_TEMP "cris-smoke-data"
+          $env:ADMIN_EMAILS = "ci@example.test"
           $env:PORT = "18765"
           $env:HOST = "127.0.0.1"
           $server = Start-Process -FilePath node/node.exe -ArgumentList "server/index.mjs" -WorkingDirectory $PWD -PassThru -WindowStyle Hidden
